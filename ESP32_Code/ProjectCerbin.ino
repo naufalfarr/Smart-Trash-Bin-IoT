@@ -5,15 +5,16 @@
 #include esp_now.h
 #include Keypad.h
 #include LiquidCrystal_I2C.h
+#include "secrets.h"
 
 void state1();
 void state2();
 void sendData(String inputData);
 
-const char ssid = REDACTED_WIFI_SSID;
-const char password = REDACTED_WIFI_PASSWORD;
-const char serverName = httpsyour-domain.exampleskrip.php;
-const char serverName2 = httpsyour-domain.exampleskrip2.php;
+const char* ssid = WIFI_SSID;
+const char* password = WIFI_PASSWORD;
+const char* serverName = SERVER_URL_CHECK_NIM;
+const char* serverName2 = SERVER_URL_UPDATE_POINTS;
 const int serialBaudRate = 115200;
 
 const int LED_BUILTIN = 2; 
@@ -56,7 +57,7 @@ const int inductivePin = 2;
 Servo myservo;
 String nim;
 
-uint8_t broadcastAddress[] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00};   gantii duluu uplaod dulu nanti ketauan mac id
+// ESP-NOW peer MAC address is configured in ESP32_Code/secrets.h
 
 typedef struct struct_message {
   char payload[128];
@@ -86,7 +87,7 @@ void setup() {
   esp_now_register_recv_cb(OnDataRecv);
 
   esp_now_peer_info_t peerInfo;
-  memcpy(peerInfo.peer_addr, broadcastAddress, 6);
+  memcpy(peerInfo.peer_addr, ESPCAM_MAC_ADDRESS, 6);
   peerInfo.channel = 0;
   peerInfo.encrypt = false;
 

@@ -1,0 +1,16 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+ESP32_Code/secrets.h
+!ESP32_Code/secrets.h.example
+
+# Logs and runtime artifacts
+*.log
+Website/phpqrcode/-errors.txt
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

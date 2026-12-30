@@ -1,6 +1,6 @@
 <?php 
-require("koneksi.php"); 
-require("update_points.php");
+require_once __DIR__ . '/koneksi.php'; 
+require_once __DIR__ . '/update_points.php';
 require('phpqrcode/qrlib.php');
 
 function generateQRCode($data, $outputFile)
@@ -94,21 +94,6 @@ generateQRCode($nimQR, $outputFile);
 <script src="public/js/bootstrap.min.js"></script>
 
 <script>
-    function sendTelegramMessage(message) {
-    var chatId = 'REDACTED_TELEGRAM_BOT_USERNAME'; 
-    var botToken = 'REDACTED_TELEGRAM_BOT_TOKEN';
-    var apiUrl = 'https://api.telegram.org/bot' + botToken + '/sendMessage';
-
-    $.post(apiUrl, {
-      chat_id: REDACTED_TELEGRAM_CHAT_ID,
-      text: message
-    }, function (data) {
-      console.log('Pesan berhasil dikirim ke Telegram');
-    }).fail(function (error) {
-      console.error('Gagal mengirim pesan ke Telegram:', error);
-    });
-  }
-
     var selectedItemId; // To store the selected item ID
 
     // Event listener for the modal show event
@@ -131,11 +116,6 @@ generateQRCode($nimQR, $outputFile);
 
                 // Show the success message
                 $('#result').html('<div class="alert alert-success mt-3">Poin telah berhasil ditukarkan!</div>');
-
-                var user = '<?php echo isset($nim) ? $nim : ''; ?>';
-                var minumanName = '<?php echo $minumanName; ?>';
-
-                sendTelegramMessage('Poin telah berhasil ditukarkan oleh pengguna: ' + user + ' untuk barang: ' + minumanName);
             } else {
                 // Show the error message
                 $('#result').html('<div class="alert alert-danger mt-3">Gagal melakukan penukaran poin.</div>');

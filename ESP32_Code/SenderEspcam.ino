@@ -2,12 +2,12 @@
 #include <ESP32QRCodeReader.h>
 #include <esp_now.h>
 #include <WiFi.h>
+#include "secrets.h"
 
 
 ESP32QRCodeReader reader(CAMERA_MODEL_AI_THINKER);
 
-// REPLACE WITH YOUR RECEIVER MAC Address
-uint8_t broadcastAddress[] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00}; // gantii duluu uplaod dulu nanti ketauan mac id
+// ESP-NOW receiver MAC address is configured in ESP32_Code/secrets.h
 
 typedef struct struct_message {
   char payload[128];
@@ -38,7 +38,7 @@ void onQrCodeTask(void *pvParameters)
 
         // Mengirim payload ke ESP lain menggunakan ESP-NOW
         strcpy(myData.payload, (const char *)qrCodeData.payload);
-        esp_err_t result = esp_now_send(broadcastAddress, (uint8_t *)&myData, sizeof(myData));
+        esp_err_t result = esp_now_send(RECEIVER_MAC_ADDRESS, (uint8_t *)&myData, sizeof(myData));
         
         if (result == ESP_OK) {
           Serial.println("Data sent with success");
@@ -81,7 +81,7 @@ void setup()
 
   esp_now_register_send_cb(OnDataSent);
 
-  memcpy(peerInfo.peer_addr, broadcastAddress, 6);
+  memcpy(peerInfo.peer_addr, RECEIVER_MAC_ADDRESS, 6);
   peerInfo.channel = 0;
   peerInfo.encrypt = false;
 

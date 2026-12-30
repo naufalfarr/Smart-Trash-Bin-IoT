@@ -1,8 +1,10 @@
 <?php
-$servername = "localhost:3307";
-$username = "root";
-$password = "";
-$dbname = "mahasiswa";
+require_once __DIR__ . '/env.php';
+
+$servername = envValue('DB_HOST', 'localhost');
+$username = envValue('DB_USERNAME', 'root');
+$password = envValue('DB_PASSWORD', '');
+$dbname = envValue('DB_NAME', 'mahasiswa');
 
 // Establishing a connection to the database
 $conn = new mysqli($servername, $username, $password, $dbname);

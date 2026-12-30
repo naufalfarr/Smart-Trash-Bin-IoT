@@ -1,5 +1,5 @@
 <?php
-require("koneksi.php");
+require_once __DIR__ . '/koneksi.php';
 session_start();
 
 $nim = $_SESSION["nim"];
@@ -31,8 +31,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $newPoints = $points - $hargaPoin;
             $updateQuery = "UPDATE trashbin SET points = $newPoints WHERE data = '$nim'";
             if ($conn->query($updateQuery) === TRUE) {
+                $telegramSent = sendTelegramMessage(
+                    'Poin telah berhasil ditukarkan oleh pengguna: ' . $nim . ' untuk barang: ' . $selectedMinuman['minuman']
+                );
                 // Return a success response
-                $response = array('success' => true, 'points' => $newPoints);
+                $response = array('success' => true, 'points' => $newPoints, 'telegram_sent' => $telegramSent);
                 echo json_encode($response);
             } else {
                 // Return an error response
